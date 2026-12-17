@@ -1,0 +1,13 @@
+{
+  "name": "nand-to-game",
+  "version": "0.1.0",
+  "description": "A computer built from NAND gates up: gates, ALU, CPU, assembler, compiler, OS, and a game that runs on it.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js",
+    "stats": "node scripts/stats.js"
+  }
+}

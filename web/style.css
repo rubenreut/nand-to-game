@@ -1,0 +1,139 @@
+:root {
+  --bg: #0e1014;
+  --panel: #161a21;
+  --line: #262c37;
+  --text: #e6e9ef;
+  --muted: #8a93a3;
+  --on: #5ee08a;
+  --off: #2b313c;
+  --bad: #ff6b6b;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand h1 { margin: 0; font: 600 20px var(--mono); }
+.brand p { margin: 2px 0 0; color: var(--muted); }
+
+.roadmap { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.roadmap li {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.roadmap li.done { border-color: var(--on); color: var(--on); }
+
+.layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 80px); }
+
+nav { border-right: 1px solid var(--line); padding: 14px 10px; }
+nav h3 { margin: 14px 8px 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.chip-link {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.chip-link:hover { background: var(--panel); }
+.chip-link.active { background: var(--off); }
+.chip-link .count { color: var(--muted); font: 12px var(--mono); }
+
+main { padding: 22px 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+
+.chip-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.chip-head h2 { margin: 0; font: 600 24px var(--mono); }
+.chip-head p { margin: 4px 0 0; color: var(--muted); }
+.stats { display: flex; gap: 22px; margin: 0; }
+.stats dt { color: var(--muted); font-size: 12px; }
+.stats dd { margin: 0; font: 600 22px var(--mono); }
+
+.pins { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.panel h3 { margin: 0 0 10px; font-size: 14px; }
+.hint { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
+
+.pin { display: grid; grid-template-columns: 70px 1fr; align-items: start; gap: 10px; padding: 5px 0; }
+.pin-name { padding-top: 3px; }
+.pin-body { display: grid; gap: 3px; min-width: 0; }
+.pin-name { font: 13px var(--mono); color: var(--muted); }
+.pin-value { font: 12px var(--mono); color: var(--muted); }
+
+.bits { display: flex; gap: 3px; }
+.bit {
+  width: 20px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  font: 12px var(--mono);
+  padding: 0;
+}
+button.bit { cursor: pointer; }
+.bit.off { background: var(--off); color: var(--muted); }
+.bit.on { background: var(--on); color: #08210f; font-weight: 700; }
+.bit.nibble { margin-right: 6px; }
+
+select {
+  justify-self: start;
+  background: var(--off);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font: 13px var(--mono);
+}
+
+.selftest { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.selftest button {
+  background: var(--off);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+.selftest button:hover { border-color: var(--on); }
+#check-result.good { color: var(--on); }
+#check-result.bad { color: var(--bad); }
+
+.gate-scroll { overflow: auto; max-height: 520px; }
+svg .wire { fill: none; stroke: var(--off); stroke-width: 2; }
+svg .wire.on { stroke: var(--on); }
+svg .gate { fill: var(--panel); stroke: var(--muted); stroke-width: 1.5; }
+svg .gate.on { stroke: var(--on); }
+svg .bubble { fill: var(--panel); stroke: var(--muted); stroke-width: 1.5; }
+svg .pin-dot { fill: var(--off); }
+svg .pin-dot.on { fill: var(--on); }
+svg .label { fill: var(--muted); font: 12px var(--mono); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  nav { border-right: 0; border-bottom: 1px solid var(--line); }
+  .pins { grid-template-columns: 1fr; }
+}

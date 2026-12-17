@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nand-to-game</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>nand-to-game</h1>
+      <p>A computer built from a single gate: NAND.</p>
+    </div>
+    <ol class="roadmap" id="roadmap"></ol>
+  </header>
+  <div class="layout">
+    <nav id="chips" aria-label="Chips"></nav>
+    <main>
+      <section class="chip-head">
+        <div>
+          <h2 id="chip-name"></h2>
+          <p id="chip-about"></p>
+        </div>
+        <dl class="stats">
+          <div><dt>NAND gates</dt><dd id="stat-nands"></dd></div>
+          <div><dt>Depth</dt><dd id="stat-depth"></dd></div>
+        </dl>
+      </section>
+      <section class="pins">
+        <div class="panel">
+          <h3>Inputs <span class="hint">click a bit to flip it</span></h3>
+          <div id="inputs"></div>
+        </div>
+        <div class="panel">
+          <h3>Outputs</h3>
+          <div id="outputs"></div>
+        </div>
+      </section>
+      <section class="panel selftest">
+        <button id="run-check" type="button">Check against the reference model</button>
+        <span id="check-result"></span>
+      </section>
+      <section class="panel">
+        <h3>Gate view <span class="hint" id="gate-hint"></span></h3>
+        <div class="gate-scroll"><svg id="gates" role="img" aria-label="NAND gate diagram"></svg></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/web/app.js"></script>
+</body>
+</html>
